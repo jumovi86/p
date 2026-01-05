@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profesores con vendicion</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f6f8;
+        }
+
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #2563eb;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 40px;
+        }
+
+        h2 {
+            color: #1e3a8a;
+        }
+
+        .servicios {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 30%;
+            min-width: 250px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .contacto {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 500px;
+            margin: auto;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px; /* evita zoom en móviles */
+        }
+
+        button {
+            background-color: #25D366;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #1ebe5d;
+        }
+
+        footer {
+            background-color: #1e3a8a;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        @media (max-width: 768px) {
+
+            section {
+                padding: 20px;
+            }
+
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+
+            .card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Profesores con bendicion</h1>
+    <p>....</p>
+</header>
+
+<nav>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#contacto">Contacto</a>
+</nav>
+
+<section id="nosotros">
+    <h2>¿Quiénes somos?</h2>
+    <p>
+        Somos una empresa de profesores  que ofrece clases personalizadas,
+        refuerzos académicos y asesorías virtuales para mejorar el rendimiento estudiantil.
+    </p>
+</section>
+
+<section id="servicios">
+    <h2>Nuestros servicios</h2>
+    <div class="servicios">
+        <div class="card">
+            <h3>Clases Personalizadas</h3>
+            <p>Atención individual según las necesidades del estudiante.</p>
+        </div>
+        <div class="card">
+            <h3>Refuerzos Académicos</h3>
+            <p>Apoyo en matemáticas.</p>
+        </div>
+        <div class="card">
+            <h3>Clases Virtuales</h3>
+            <p>Educación online desde cualquier lugar.</p>
+        </div>
+    </div>
+</section>
+
+<section id="contacto">
+    <h2>Contáctanos</h2>
+    <div class="contacto">
+        <form onsubmit="enviarWhatsApp(); return false;">
+            <input type="text" id="nombre" placeholder="Nombre" required>
+            <textarea id="mensaje" placeholder="Mensaje" rows="4" required></textarea>
+            <button type="submit">Enviar por WhatsApp</button>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <p></p>
+</footer>
+
+<script>
+function enviarWhatsApp() {
+    var nombre = document.getElementById("nombre").value;
+    var mensaje = document.getElementById("mensaje").value;
+
+    var numeroWhatsApp = "573013867585";
+    var texto = "Hola, soy " + nombre + "\n\nMensaje:\n" + mensaje;
+
+    var url = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(texto);
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
